@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RB Solutions · Servicios Profesionales</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2E5E;
+    --blue: #2B4A9A;
+    --cyan: #00B4E0;
+    --gray: #6B7A9A;
+    --light: #E8EDF8;
+    --white: #ffffff;
+    --bg: #0D1628;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 0 60px 0;
+    overflow-x: hidden;
+  }
+
+  /* Fondo con textura */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(43,74,154,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 90% 80%, rgba(0,180,224,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 60%, rgba(27,46,94,0.4) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid sutil */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(43,74,154,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43,74,154,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 20px;
+  }
+
+  /* ── HEADER ────────────────── */
+  .header {
+    text-align: center;
+    padding-top: 52px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(43,74,154,0.3), 0 0 0 6px rgba(0,180,224,0.12);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  .logo-wrap svg {
+    width: 56px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .brand-name span {
+    color: var(--cyan);
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .brand-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+
+  /* Divider con acento */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,180,224,0.3), transparent);
+  }
+  .divider-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  /* ── BOTONES DE ENLACE ─────── */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 28px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    backdrop-filter: blur(8px);
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(43,74,154,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .link-btn:hover {
+    border-color: rgba(0,180,224,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,180,224,0.2);
+  }
+
+  .link-btn:hover::before { opacity: 1; }
+
+  .link-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Accent line a la izquierda */
+  .link-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .link-btn:hover::after { opacity: 1; }
+
+  .link-btn .icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 17px;
+    background: rgba(43,74,154,0.25);
+    border: 1px solid rgba(43,74,154,0.4);
+  }
+
+  .link-btn.whatsapp .icon {
+    background: rgba(37,211,102,0.12);
+    border-color: rgba(37,211,102,0.25);
+  }
+  .link-btn.instagram .icon {
+    background: rgba(193,53,132,0.12);
+    border-color: rgba(193,53,132,0.25);
+  }
+  .link-btn.email .icon {
+    background: rgba(0,180,224,0.12);
+    border-color: rgba(0,180,224,0.25);
+  }
+  .link-btn.maps .icon {
+    background: rgba(255,100,50,0.12);
+    border-color: rgba(255,100,50,0.25);
+  }
+
+  .link-content {
+    flex: 1;
+  }
+  .link-content .link-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .link-content .link-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.38);
+    font-weight: 400;
+  }
+
+  .arrow {
+    color: rgba(255,255,255,0.2);
+    font-size: 14px;
+    transition: transform 0.2s, color 0.2s;
+  }
+  .link-btn:hover .arrow {
+    transform: translateX(3px);
+    color: var(--cyan);
+  }
+
+  /* Animation delays */
+  .link-btn:nth-child(1) { animation-delay: 0.1s; }
+  .link-btn:nth-child(2) { animation-delay: 0.18s; }
+  .link-btn:nth-child(3) { animation-delay: 0.26s; }
+  .link-btn:nth-child(4) { animation-delay: 0.34s; }
+  .link-btn:nth-child(5) { animation-delay: 0.42s; }
+  .link-btn:nth-child(6) { animation-delay: 0.50s; }
+  .link-btn:nth-child(7) { animation-delay: 0.58s; }
+
+  /* ── SECCIÓN INFO RÁPIDA ─── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease 0.6s both;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .info-card .info-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .info-card .info-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.38);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+  }
+
+  /* ── SERVICIOS ─────────────── */
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-bottom: 12px;
+    animation: fadeUp 0.5s ease 0.65s both;
+  }
+
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease 0.7s both;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  .service-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(0,180,224,0.5);
+  }
+
+  .service-item span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ────────────────── */
+  .footer {
+    text-align: center;
+    animation: fadeUp 0.5s ease 0.8s both;
+  }
+
+  .footer-loc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .footer-loc span { color: var(--cyan); }
+
+  .footer-copy {
+    font-size: 10px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 1px;
+  }
+
+  /* ── KEYFRAMES ─────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pulsing glow en logo */
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(43,74,154,0.3), 0 0 0 6px rgba(0,180,224,0.12); }
+    50%       { box-shadow: 0 0 0 4px rgba(43,74,154,0.5), 0 0 0 9px rgba(0,180,224,0.18); }
+  }
+  .logo-wrap { animation: pulse 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="logo-wrap">
+      <!-- Logo RB Solutions en SVG inline -->
+      <svg viewBox="0 0 120 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- R -->
+        <path d="M8 8h24c8 0 14 5 14 13 0 6-3.5 10-9 12l11 17H37l-10-16H20v16H8V8z" fill="#1B2E5E"/>
+        <path d="M20 18h10c3 0 5 1.8 5 4.5S33 27 30 27H20v-9z" fill="#1B2E5E"/>
+        <!-- B shape overlapping -->
+        <path d="M30 8h24c7 0 12 4 12 10 0 4-2 7-5 9 4 2 7 5 7 10 0 8-6 13-14 13H30V8z" fill="#2B4A9A"/>
+        <path d="M42 18h10c2.5 0 4 1.5 4 3.5S54.5 25 52 25H42v-7zM42 32h11c3 0 5 1.8 5 4s-2 4-5 4H42v-8z" fill="#1B2E5E"/>
+        <!-- SOLUTIONS text -->
+        <text x="72" y="36" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#6B7A9A">SOLUTIONS</text>
+        <line x1="72" y1="40" x2="118" y2="40" stroke="#1B2E5E" stroke-width="1.2"/>
+        <text x="72" y="52" font-family="Arial, sans-serif" font-weight="600" font-size="7" fill="#6B7A9A" letter-spacing="1">SERVICIOS PROF.</text>
+      </svg>
+    </div>
+
+    <div class="brand-name">RB <span>SOLUTIONS</span></div>
+    <div class="brand-sub">Servicios Profesionales</div>
+    <div class="brand-tagline">Precisión en cada detalle</div>
+  </div>
+
+  <div class="divider"><div class="divider-dot"></div></div>
+
+  <!-- ── INFO RÁPIDA ── -->
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-num">B2B</div>
+      <div class="info-label">Foco de mercado</div>
+    </div>
+    <div class="info-card">
+      <div class="info-num">3+</div>
+      <div class="info-label">Tipos de servicio</div>
+    </div>
+    <div class="info-card">
+      <div class="info-num">36h</div>
+      <div class="info-label">Servicio mensual</div>
+    </div>
+    <div class="info-card">
+      <div class="info-num">MZA</div>
+      <div class="info-label">Mendoza, Argentina</div>
+    </div>
+  </div>
+
+  <!-- ── BOTONES ── -->
+  <div class="links">
+
+    <a class="link-btn whatsapp" href="https://wa.me/5492617234624" target="_blank">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.48 2 2 6.48 2 12c0 1.908.509 3.7 1.395 5.24L2 22l4.896-1.385A9.966 9.966 0 0012 22c5.52 0 10-4.48 10-10S17.519 2 11.999 2zm0 18c-1.713 0-3.31-.47-4.674-1.285l-.334-.198-3.46.979.935-3.374-.216-.35A7.978 7.978 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.581 8-7.999 8z"/></svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">WhatsApp</span>
+        <span class="link-sub">+54 9 261 723-4624</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn whatsapp" href="https://wa.me/5492614722625" target="_blank">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.48 2 2 6.48 2 12c0 1.908.509 3.7 1.395 5.24L2 22l4.896-1.385A9.966 9.966 0 0012 22c5.52 0 10-4.48 10-10S17.519 2 11.999 2zm0 18c-1.713 0-3.31-.47-4.674-1.285l-.334-.198-3.46.979.935-3.374-.216-.35A7.978 7.978 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.581 8-7.999 8z"/></svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">WhatsApp</span>
+        <span class="link-sub">+54 9 261 472-2625</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn instagram" href="https://instagram.com" target="_blank">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#igGrad)">
+          <defs>
+            <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"/>
+              <stop offset="25%" stop-color="#e6683c"/>
+              <stop offset="50%" stop-color="#dc2743"/>
+              <stop offset="75%" stop-color="#cc2366"/>
+              <stop offset="100%" stop-color="#bc1888"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">Instagram</span>
+        <span class="link-sub">@rbsolutions_mendoza</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn email" href="mailto:solutionsrb41@gmail.com">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B4E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">Email</span>
+        <span class="link-sub">solutionsrb41@gmail.com</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn" href="#" target="_blank">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0B0D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">LinkedIn</span>
+        <span class="link-sub">RB Solutions Mendoza</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn" href="#" target="_blank" style="border-color: rgba(0,180,224,0.25); background: rgba(0,180,224,0.06);">
+      <div class="icon" style="background: rgba(0,180,224,0.15); border-color: rgba(0,180,224,0.35);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B4E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">Solicitar presupuesto</span>
+        <span class="link-sub">Te respondemos en 24 h</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link-btn maps" href="https://maps.google.com/?q=Mendoza,Argentina" target="_blank">
+      <div class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6432" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="link-content">
+        <span class="link-label">Zona de cobertura</span>
+        <span class="link-sub">Mendoza, Argentina</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+
+  <!-- ── SERVICIOS ── -->
+  <div class="section-label">Nuestros servicios</div>
+  <div class="services">
+    <div class="service-item">
+      <div class="service-dot"></div>
+      <span>Limpieza de oficinas — diaria o programada</span>
+    </div>
+    <div class="service-item">
+      <div class="service-dot"></div>
+      <span>Edificios y consorcios — áreas comunes</span>
+    </div>
+    <div class="service-item">
+      <div class="service-dot"></div>
+      <span>Espacios comerciales — profunda o regular</span>
+    </div>
+    <div class="service-item">
+      <div class="service-dot" style="background:#2B4A9A; box-shadow: 0 0 6px rgba(43,74,154,0.6);"></div>
+      <span style="color: rgba(255,255,255,0.4); font-style: italic;">Supervisión presencial en cada visita ✓</span>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-dot"></div></div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-loc">📍 <span>Mendoza</span>, Argentina</div>
+    <div class="footer-copy">© 2025 RB SOLUTIONS · PRECISIÓN EN CADA DETALLE</div>
+  </div>
+
+</div>
+</body>
+</html>
